@@ -1142,7 +1142,7 @@ footer button{color:var(--lime);font-weight:600;text-decoration:underline;paddin
     <button class="btn pri" type="submit">Quero receber as condições</button>
     <div class="lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>Seus dados são protegidos pela LGPD e enviados com criptografia.</div>
   </form>
-  <div class="lf-ok" role="status"><div class="ck"></div><h4>Recebido!</h4><p>Obrigado. Um consultor vai falar com você em breve pelo canal informado.</p><a class="btn pri lf-wa" href="#" target="_blank" rel="noopener" style="margin-top:16px"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1112 20a8 8 0 01-4.1-1.1z"/></svg>Falar agora pelo WhatsApp</a></div>
+  <div class="lf-ok" role="status"><div class="ck"></div><h4>Recebido!</h4><p>Seu contato foi enviado para a nossa equipe. Para ser atendido agora, toque abaixo e fale com a gente pelo WhatsApp.</p><a class="btn pri lf-wa" href="#" target="_blank" rel="noopener" style="margin-top:16px"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1112 20a8 8 0 01-4.1-1.1z"/></svg>Falar agora pelo WhatsApp</a></div>
 </template>
 
 <script>
@@ -1298,16 +1298,19 @@ function mountForms(root){root.querySelectorAll('[data-form-host]').forEach(h=>{
     if(wa.length<10){tel.setAttribute('aria-invalid','true');err.textContent='Informe um WhatsApp com DDD.';tel.focus();return}
     if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){f.email.setAttribute('aria-invalid','true');err.textContent='Confira o e-mail.';f.email.focus();return}
     if(!f.consentimento.checked){err.textContent='Para enviar, marque a autorização de uso dos dados (LGPD).';f.consentimento.focus();return}
-    if(f.site.value||Date.now()-t0<2500){h.classList.add('sent');return}
+    if(f.site.value){h.classList.add('sent');return}
     const btn=f.querySelector('[type=submit]');btn.disabled=true;btn.textContent='Enviando…';
     const payload={nome,whatsapp:wa,email:em||null,interesse:f.interesse.value,origem:h.dataset.origem||'',consentimento:true,consentimento_em:new Date().toISOString(),pagina:location.origin+location.pathname};
     try{
+      const waBtn=h.querySelector('.lf-wa');if(waBtn&&LEAD_CONFIG.whatsapp){waBtn.href='https://wa.me/'+LEAD_CONFIG.whatsapp+'?text='+encodeURIComponent('Olá! Sou '+nome+' e tenho interesse no Novo São Cristóvão ('+payload.interesse+'). Pode me enviar as condições de pré-lançamento?');}
       const live=LEAD_CONFIG.endpoint&&location.protocol==='https:'&&!/claude|localhost|127\.0\.0\.1/.test(location.hostname);
       if(live){
-        const r=await fetch(LEAD_CONFIG.endpoint,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'Novo contato · Novo São Cristóvão · '+payload.interesse,_template:'table',_captcha:'false',Nome:payload.nome,WhatsApp:payload.whatsapp,'E-mail':payload.email||'não informado',Interesse:payload.interesse,Origem:payload.origem,'Consentimento LGPD':'sim, em '+payload.consentimento_em}),credentials:'omit',referrerPolicy:'no-referrer'});
-        if(!r.ok)throw new Error('falha');
+        const send=fetch(LEAD_CONFIG.endpoint,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'Novo contato · Novo São Cristóvão · '+payload.interesse,_template:'table',_captcha:'false',Nome:payload.nome,WhatsApp:payload.whatsapp,'E-mail':payload.email||'não informado',Interesse:payload.interesse,Origem:payload.origem,'Consentimento LGPD':'sim, em '+payload.consentimento_em}),credentials:'omit'})
+          .then(r=>r.json()).then(j=>{if(String(j.success)!=='true')throw new Error(j.message||'falha');return true});
+        /* o serviço de e-mail pode demorar: depois de 6 s seguimos com a confirmação e o envio continua em segundo plano */
+        const ok=await Promise.race([send.catch(()=>false),new Promise(r=>setTimeout(()=>r('lento'),6000))]);
+        if(ok===false){err.innerHTML='Não conseguimos enviar por e-mail agora. Fale com a gente pelo WhatsApp: <a href="'+(waBtn?waBtn.href:'#')+'" target="_blank" rel="noopener" style="color:var(--greenD);font-weight:700">abrir conversa</a>.';btn.disabled=false;btn.textContent='Quero receber as condições';return}
       }
-      const wa=h.querySelector('.lf-wa');if(wa&&LEAD_CONFIG.whatsapp){wa.href='https://wa.me/'+LEAD_CONFIG.whatsapp+'?text='+encodeURIComponent('Olá! Sou '+nome+' e tenho interesse no Novo São Cristóvão ('+payload.interesse+'). Pode me enviar as condições de pré-lançamento?');}
       f.reset();h.classList.add('sent');
     }catch(_){err.textContent='Não foi possível enviar agora. Tente de novo em instantes.';btn.disabled=false;btn.textContent='Quero receber as condições'}
   })})}
