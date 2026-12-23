@@ -250,6 +250,7 @@ footer p{max-width:80ch}
   <a href="#inicio" class="brand" aria-label="Novo São Cristóvão — início"><img src="media/img/logo-nsc.png" alt="Novo São Cristóvão · Bairro Planejado" width="501" height="148"></a>
   <nav aria-label="Seções">
     <a href="#arcoverde">Arcoverde</a>
+    <a href="#localizacao">Localização</a>
     <a href="#bairro">O bairro</a>
     <a href="#condicoes">Condições</a>
     <a href="#planta">A casa</a>
@@ -312,17 +313,105 @@ footer p{max-width:80ch}
   </div>
 </section>
 
-<!-- 3 · SÃO CRISTÓVÃO / LOCALIZAÇÃO -->
+<!-- 3 · SÃO CRISTÓVÃO / LOCALIZAÇÃO (voo do Google Earth, pontos de referência e acesso em tempo real) -->
 <section class="block" id="localizacao" style="padding-top:0">
+<style>
+#localizacao *{min-width:0}
+.lv-btn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px;border-radius:24px;border:1px solid var(--line);font-size:14px;font-weight:500;color:var(--txt);text-decoration:none;transition:background .3s,border-color .3s,color .3s;white-space:nowrap}
+.lv-btn:hover{border-color:var(--txt)}
+.lv-btn.solid{background:var(--txt);color:#0b0b0d;border-color:var(--txt)}
+.lv-btn.solid:hover{background:var(--verde2);border-color:var(--verde2)}
+.lv-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lv-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.lv-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:clamp(40px,5vw,64px)}
+.lv-facts div{padding:22px 24px 22px 0}
+.lv-facts div+div{padding-left:24px;border-left:1px solid var(--line)}
+.lv-facts b{display:block;font-weight:300;font-size:clamp(26px,3vw,40px);letter-spacing:-.03em;line-height:1.05}
+.lv-facts b small{font-size:.5em;letter-spacing:0;color:var(--mut);font-weight:400}
+.lv-facts span{font-size:13px;color:var(--mut)}
+@media(max-width:820px){.lv-facts{grid-template-columns:minmax(0,1fr)}.lv-facts div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}}
+</style>
   <div class="wrap">
     <div class="split">
       <div class="reveal">
         <span class="eyebrow">Localização</span>
         <h2 style="margin-top:20px">São Cristóvão,<br>onde a cidade <em>cresce.</em></h2>
       </div>
-      <p class="lead reveal d2">O bairro São Cristóvão é hoje o principal vetor de desenvolvimento urbano de Arcoverde. Concentra o polo regional de saúde, o Terminal Rodoviário e uma rede crescente de comércio e serviços, com infraestrutura consolidada e alto potencial de valorização.</p>
+      <div class="reveal d2">
+        <p class="lead">O bairro São Cristóvão é hoje o principal vetor de desenvolvimento urbano de Arcoverde. Concentra o polo regional de saúde, o Terminal Rodoviário e uma rede crescente de comércio e serviços, com infraestrutura consolidada e alto potencial de valorização.</p>
+        <div class="lv-cta">
+          <a class="lv-btn solid lv-earth" href="https://earth.google.com/web/search/Arcoverde,+PE" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg>Abrir no Google Earth</a>
+          <a class="lv-btn" href="#lv-voo"><svg viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></svg>Assistir ao voo</a>
+        </div>
+      </div>
     </div>
-    <div class="loc">
+    <div class="lv-facts reveal">
+      <div><b>Divisa</b><span>com o Hospital San Camilo</span></div>
+      <div><b>200 <small>m</small></b><span>do campo da antiga AABB</span></div>
+      <div><b>Av. José Bonifácio</b><span>eixo do Hospital Memorial e do Terminal Rodoviário</span></div>
+    </div>
+
+<style>
+.lv-voo{margin-top:clamp(56px,7vw,96px);scroll-margin-top:90px}
+.lv-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:clamp(28px,4vw,48px)}
+.lv-head h3{font-family:var(--serif);font-weight:500;text-transform:uppercase;font-size:clamp(30px,3.8vw,50px);line-height:1.04;margin-top:14px}
+.lv-head p{color:var(--mut);max-width:44ch}
+.lv-body{display:grid;grid-template-columns:minmax(280px,400px) minmax(0,1fr);gap:clamp(28px,5vw,88px);align-items:start}
+.lv-phone{position:sticky;top:90px;justify-self:center;width:100%;max-width:400px}
+.lv-frame{position:relative;border-radius:44px;padding:12px;background:linear-gradient(160deg,#2a2a30,#0e0e11 60%);box-shadow:0 40px 90px -30px rgba(0,0,0,.9),inset 0 0 0 1px rgba(255,255,255,.08)}
+.lv-screen{position:relative;border-radius:34px;overflow:hidden;aspect-ratio:9/16;background:#3a3127}
+.lv-screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.lv-notch{position:absolute;top:22px;left:50%;transform:translateX(-50%);width:96px;height:24px;border-radius:20px;background:#0b0b0d;z-index:2}
+.lv-vbar{position:absolute;left:0;right:0;top:0;height:3px;z-index:3;background:rgba(0,0,0,.25)}
+.lv-vbar i{display:block;height:100%;width:0;background:var(--verde2)}
+.lv-now{position:absolute;left:14px;right:14px;bottom:14px;z-index:2;display:flex;align-items:center;gap:10px;padding:10px 12px 10px 16px;border-radius:18px;background:rgba(11,11,13,.66);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.lv-now .t{flex:1;line-height:1.25}
+.lv-now small{display:block;color:var(--mut);font-size:11px;letter-spacing:.08em}
+.lv-now b{font-family:var(--serif);font-weight:500;font-size:20px;text-transform:uppercase}
+.lv-ctl{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14);border:0;cursor:pointer;flex:none}
+.lv-ctl svg{width:18px;height:18px;fill:var(--txt)}
+.lv-stops{list-style:none;display:grid;gap:12px;margin:0;padding:0}
+.lv-stop{position:relative;display:grid;grid-template-columns:110px minmax(0,1fr);gap:20px;align-items:start;padding:14px 18px 16px 14px;border:1px solid var(--line);border-radius:20px;background:#131317;cursor:pointer;transition:border-color .3s,background .3s}
+.lv-stop:hover{border-color:rgba(255,255,255,.28)}
+.lv-stop.on{border-color:var(--areia);background:#17161a}
+.lv-stop.dest{border-color:rgba(127,211,154,.45)}
+.lv-stop.dest.on{border-color:var(--verde2)}
+.lv-stop .th{width:110px;height:110px;border-radius:12px;background:#222 center/cover no-repeat}
+.lv-stop h4{font-family:var(--serif);font-weight:500;text-transform:uppercase;font-size:clamp(22px,2.1vw,28px);line-height:1.05;overflow-wrap:break-word;margin:0}
+.lv-stop .k{font-size:13px;color:var(--areia);letter-spacing:.03em;margin:4px 0 6px}
+.lv-stop.dest .k{color:var(--verde2)}
+.lv-stop p{font-size:14px;color:var(--mut);line-height:1.5;margin:0}
+.lv-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.lv-acts a,.lv-acts button{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 14px;border-radius:19px;border:1px solid var(--line);background:none;color:var(--txt);font:500 13px var(--sans);text-decoration:none;cursor:pointer;transition:background .3s,border-color .3s,color .3s}
+.lv-stop.on .lv-acts button,.lv-acts button:hover{background:var(--txt);color:#0b0b0d;border-color:var(--txt)}
+.lv-acts a:hover{border-color:var(--txt)}
+.lv-acts svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lv-stop .pg{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--areia);border-radius:0 0 0 20px}
+.lv-stop.dest .pg{background:var(--verde2)}
+@media(max-width:820px){.lv-body{grid-template-columns:minmax(0,1fr)}.lv-phone{position:relative;top:0;max-width:340px}
+.lv-stops{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*var(--pad));padding:4px var(--pad) 8px;scrollbar-width:none}.lv-stops::-webkit-scrollbar{display:none}
+.lv-stop{flex:0 0 min(86%,400px);scroll-snap-align:center;grid-template-columns:84px minmax(0,1fr);gap:16px}.lv-stop .th{width:84px;height:84px}}
+</style>
+    <div class="lv-voo" id="lv-voo">
+      <div class="lv-head">
+        <div><span class="eyebrow">O voo</span><h3>Do centro de Arcoverde<br>até o seu lote</h3></div>
+        <p>Toque em um ponto para levar o voo até ele. O vídeo acompanha a lista sozinho.</p>
+      </div>
+      <div class="lv-body">
+        <div class="lv-phone"><div class="lv-frame"><div class="lv-screen">
+          <div class="lv-vbar"><i id="lvBar"></i></div><div class="lv-notch"></div>
+          <video id="lvVid" src="media/local/voo-localizacao.mp4" poster="media/local/voo-poster.jpg" muted playsinline loop preload="metadata"></video>
+          <div class="lv-now"><div class="t"><small id="lvK">VOO DE LOCALIZAÇÃO</small><b id="lvT">Arcoverde</b></div>
+            <button class="lv-ctl" id="lvPP" type="button" aria-label="Pausar"><svg viewBox="0 0 24 24" id="lvPPi"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button></div>
+        </div></div></div>
+        <div><ul class="lv-stops" id="lvStops"></ul></div>
+      </div>
+    </div>
+
+    <div class="lv-ref">
+      <span class="eyebrow" style="display:block;margin-top:clamp(56px,7vw,96px)">Pontos de referência</span>
+    </div>
+    <div class="loc" style="margin-top:28px">
       <div class="reveal" style="--ph:url('media/img/local-memorial.jpg')"><span class="ic">✚</span><div><h4>Hospital Memorial</h4><p>Polo regional de saúde</p></div></div>
       <div class="reveal d1" style="--ph:url('media/img/local-saocamilo.jpg')"><span class="ic">✚</span><div><h4>Hospital São Camilo</h4><p>Polo regional de saúde</p></div></div>
       <div class="reveal d2" style="--ph:url('media/img/local-clinicas.jpg')"><span class="ic">◎</span><div><h4>Clínicas e laboratórios</h4><p>Distrito Médico Regional</p></div></div>
@@ -330,7 +419,63 @@ footer p{max-width:80ch}
       <div class="reveal d1" style="--ph:url('media/img/local-comercio.jpg')"><span class="ic">◇</span><div><h4>Comércio e serviços</h4><p>Rede em expansão no entorno</p></div></div>
       <div class="reveal d2" style="--ph:url('media/img/local-valorizacao.jpg')"><span class="ic">↗</span><div><h4>Potencial de valorização</h4><p>Infraestrutura consolidada</p></div></div>
     </div>
+
+<style>
+.lv-live{margin-top:clamp(56px,7vw,96px);border-radius:28px;overflow:hidden;position:relative;isolation:isolate;min-height:420px;display:grid;align-items:end;background:#2b241c url(media/local/p-nsc.jpg) center/cover no-repeat}
+.lv-live::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,11,13,.92) 0%,rgba(11,11,13,.55) 55%,rgba(11,11,13,.2));z-index:-1}
+.lv-live>div{padding:clamp(28px,5vw,64px);max-width:640px}
+.lv-live h3{font-family:var(--serif);font-weight:500;text-transform:uppercase;font-size:clamp(30px,3.8vw,50px);line-height:1.04;margin-top:14px}
+.lv-live h3 em{font-style:italic;text-transform:none;color:var(--verde2)}
+.lv-live p{color:rgba(244,242,238,.8);margin:14px 0 0;max-width:48ch}
+.lv-live small.cr{position:absolute;right:16px;bottom:12px;font-size:11px;color:rgba(244,242,238,.6)}
+</style>
+    <div class="lv-live reveal">
+      <div>
+        <span class="eyebrow">Ver em tempo real</span>
+        <h3>Explore o lote<br><em>do seu jeito</em></h3>
+        <p>Abra o loteamento no Google Earth para girar, aproximar e ver o entorno em 3D, ou trace a rota no Google Maps a partir de onde você está.</p>
+        <div class="lv-cta">
+          <a class="lv-btn solid lv-earth" href="https://earth.google.com/web/search/Arcoverde,+PE" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg>Abrir no Google Earth</a>
+          <a class="lv-btn" id="lvMaps" href="https://www.google.com/maps/search/?api=1&amp;query=S%C3%A3o+Crist%C3%B3v%C3%A3o%2C+Arcoverde+-+PE" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-12a7 7 0 0114 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Como chegar</a>
+        </div>
+      </div>
+      <small class="cr">Imagens aéreas: Google Earth</small>
+    </div>
   </div>
+<script>
+{
+const Q=s=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s);
+const S=[
+ {n:'Arcoverde · PE',k:'Portal do Sertão',d:'Cidade polo da região, às margens da BR-232, o corredor entre Recife e o Sertão.',img:'media/local/p-arcoverde.jpg',s:0,t:1.2,m:Q('Arcoverde - PE')},
+ {n:'Hospital Memorial',k:'Polo de clínicas · Av. José Bonifácio',d:'Referência em saúde para toda a região, no mesmo eixo de clínicas e laboratórios.',img:'media/img/local-memorial.jpg',s:5,t:6.2,m:Q('Hospital Memorial Arcoverde PE')},
+ {n:'Terminal Rodoviário',k:'Av. José Bonifácio',d:'Conexão com toda a região, na mesma avenida do polo de saúde.',img:'media/img/local-rodoviaria.jpg',s:9,t:10.2,m:Q('Terminal Rodoviário Arcoverde PE')},
+ {n:'Hospital San Camilo',k:'Na divisa do loteamento',d:'Atendimento hospitalar literalmente ao lado de casa.',img:'media/img/local-saocamilo.jpg',s:12.5,t:14.2,m:Q('Hospital San Camilo Arcoverde PE')},
+ {n:'Campo da antiga AABB',k:'A 200 m dos lotes',d:'Área aberta vizinha ao bairro, a uma caminhada curta.',img:'media/local/p-aabb.jpg',s:16.5,t:18.2,m:null},
+ {n:'Novo São Cristóvão',k:'Bairro planejado · lotes à venda',d:'O seu lote, no ponto onde a cidade cresce.',img:'media/local/p-nsc.jpg',s:21,t:23.2,m:null,dest:1}
+];
+const $=id=>document.getElementById(id),v=$('lvVid'),list=$('lvStops');
+const pin='<svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-12a7 7 0 0114 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>';
+list.innerHTML=S.map((r,i)=>`<li class="lv-stop${r.dest?' dest':''}" data-i="${i}"><div class="th" style="background-image:url(${r.img})"></div><div><h4>${r.n}</h4><div class="k">${r.k}</div><p>${r.d}</p><div class="lv-acts"><button type="button"><svg viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></svg>Ver no voo</button>${r.m?`<a href="${r.m}" target="_blank" rel="noopener">${pin}Ver no mapa</a>`:''}</div></div><span class="pg"></span></li>`).join('');
+const cards=[...list.children];let cur=-2;
+function tick(){
+  const t=v.currentTime,D=v.duration||33.7;let i=0;
+  S.forEach((r,j)=>{if(t>=r.s)i=j});
+  if(i!==cur){cur=i;cards.forEach((c,j)=>c.classList.toggle('on',j===i));
+    $('lvK').textContent=S[i].k.toUpperCase();$('lvT').textContent=S[i].n;
+    if(matchMedia('(max-width:820px)').matches){const c=cards[i];list.scrollTo({left:c.offsetLeft-(list.clientWidth-c.clientWidth)/2,behavior:'smooth'})}}
+  cards.forEach((c,j)=>{const e=S[j+1]?S[j+1].s:D;c.lastChild.style.width=(j===i?Math.min(100,(t-S[j].s)/(e-S[j].s)*100):0)+'%'});
+  $('lvBar').style.width=(t/D*100)+'%';
+}
+v.addEventListener('timeupdate',tick);(function raf(){if(!v.paused)tick();requestAnimationFrame(raf)})();
+const setPP=()=>{$('lvPPi').innerHTML=v.paused?'<path d="M7 5l12 7-12 7z"/>':'<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>';$('lvPP').setAttribute('aria-label',v.paused?'Reproduzir':'Pausar')};
+v.addEventListener('play',setPP);v.addEventListener('pause',setPP);
+let userPaused=false;$('lvPP').onclick=()=>{if(v.paused){v.play().catch(()=>{});userPaused=false}else{v.pause();userPaused=true}};
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!userPaused)v.play().catch(()=>{});else if(!e.isIntersecting)v.pause()}),{threshold:.35}).observe(v);
+list.addEventListener('click',e=>{if(e.target.closest('a'))return;const li=e.target.closest('.lv-stop');if(!li)return;v.currentTime=S[+li.dataset.i].t;v.play().catch(()=>{});userPaused=false;tick();
+  if(innerWidth<=820)v.scrollIntoView({behavior:'smooth',block:'center'})});
+tick();
+}
+</script>
 </section>
 
 <!-- 4 · O BAIRRO PLANEJADO -->
