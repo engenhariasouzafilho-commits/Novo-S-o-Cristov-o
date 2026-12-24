@@ -139,6 +139,8 @@ button.chip::after{content:"+";font-weight:700;color:var(--greenD)}
 .stat .n{font-weight:600;font-size:clamp(40px,4.4vw,64px);line-height:1;letter-spacing:-.035em;font-variant-numeric:lining-nums tabular-nums;background:linear-gradient(100deg,var(--teal),var(--greenD));-webkit-background-clip:text;background-clip:text;color:transparent}
 .stat .n small{font-size:.42em;margin-left:4px;letter-spacing:0}
 .stat .l{margin-top:10px;font-size:15px;color:var(--ink2);max-width:24ch}
+.stat .n{white-space:nowrap}
+@media(max-width:900px){.stat .n.long{font-size:clamp(20px,7vw,48px)}}
 @media(max-width:900px){.stats{grid-template-columns:1fr 1fr}.stat:nth-child(3){padding-left:0;border-left:0}.stat:nth-child(n+3){border-top:1px solid var(--line)}}
 .pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px}
 .pillar{border-radius:22px;padding:26px 24px;background:#fff;border:1px solid var(--line);position:relative;overflow:hidden}
@@ -442,7 +444,7 @@ button.chip::after{content:"+";font-weight:700;color:var(--greenD)}
 .room:hover{border-color:rgba(0,163,90,.45)}
 .room.on{border-color:var(--greenD);box-shadow:0 20px 40px -26px rgba(0,163,90,.6)}
 .room .th{width:96px;height:120px;border-radius:14px;background:#dfe9e4 center/cover no-repeat}
-.room h3{font-size:clamp(23px,2.2vw,29px);overflow-wrap:break-word}
+.room h3{font-size:clamp(23px,2.2vw,29px);overflow-wrap:normal;word-break:normal;hyphens:none}
 .room .a{font-size:15px;color:var(--teal);font-weight:600;margin:4px 0 12px;white-space:nowrap;font-variant-numeric:lining-nums}
 .room .go{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px;border-radius:21px;border:1.5px solid var(--line);font-size:14px;font-weight:600;white-space:nowrap;transition:background .3s,border-color .3s,color .3s}
 .room .go:hover,.room.on .go{background:var(--ink);color:#fff;border-color:var(--ink)}
@@ -457,7 +459,7 @@ button.chip::after{content:"+";font-weight:700;color:var(--greenD)}
 .q3-msg p{margin-top:10px;color:var(--ink2)}
 .q3 .rooms,.q3 .hint{display:none}.q3 .q3-msg{display:block}
 @media(max-width:1100px){.room ul{flex-direction:column;gap:6px}}
-@media(max-width:820px){.ph-body{grid-template-columns:minmax(0,1fr)}.ph .phone-col{position:relative;top:0;max-width:330px}.rooms{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*var(--pad));padding:4px var(--pad) 8px;scrollbar-width:none}.rooms::-webkit-scrollbar{display:none}.room{flex:0 0 min(86%,400px);scroll-snap-align:center;grid-template-columns:76px minmax(0,1fr);gap:16px}.room .th{width:76px;height:96px}.room ul{flex-direction:column;gap:6px}}
+@media(max-width:820px){.ph-body{grid-template-columns:minmax(0,1fr)}.ph .phone-col{position:relative;top:0;max-width:330px}.rooms{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*var(--pad));padding:4px var(--pad) 8px;scrollbar-width:none}.rooms::-webkit-scrollbar{display:none}.room{flex:0 0 min(86%,400px);scroll-snap-align:center;grid-template-columns:76px minmax(0,1fr);gap:16px}.room .th{width:76px;height:96px}.room h3{font-size:clamp(16px,5vw,22px);line-height:1.15}.room ul{flex-direction:column;gap:6px}}
 
 /* visualizador de ambientes */
 .vw{position:fixed;inset:0;z-index:80;background:rgba(232,246,239,.97);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:none;grid-template-rows:auto minmax(0,1fr) auto}
@@ -651,10 +653,10 @@ footer button{color:var(--lime);font-weight:600;text-decoration:underline;paddin
         <p class="lead">Arcoverde é referência para toda a região: saúde, educação, comércio e logística se encontram aqui, às margens da BR-232, o principal corredor entre Recife e o Sertão. Uma cidade que cresce e planeja a sua expansão urbana.</p>
       </div>
       <div class="stats">
-        <div class="stat"><div class="n"><span data-count-to="82">0</span><small>mil</small></div><div class="l">habitantes, com alta taxa de urbanização</div></div>
+        <div class="stat"><div class="n long"><span data-count-to="77742">0</span></div><div class="l">moradores em Arcoverde (IBGE, Censo 2022)</div></div>
         <div class="stat"><div class="n"><span data-count-to="11">0</span></div><div class="l">municípios na área de influência</div></div>
         <div class="stat"><div class="n">+<span data-count-to="5">0</span><small>mil</small></div><div class="l">pessoas circulam diariamente pela cidade</div></div>
-        <div class="stat"><div class="n">BR<small>-232</small></div><div class="l">principal corredor logístico Recife–Sertão</div></div>
+        <div class="stat"><div class="n long">BR<small>-232</small></div><div class="l">principal corredor logístico Recife–Sertão</div></div>
       </div>
     </div>
     <div class="pillars">
@@ -952,14 +954,14 @@ footer button{color:var(--lime);font-weight:600;text-decoration:underline;paddin
       <p>Veja a planta ganhar paredes e percorra a casa ambiente por ambiente. Toque em um cômodo para ir até ele e explorar cada detalhe.</p>
       <div class="ph-meta">
         <div><b>150 m²</b><span>lote</span></div>
-        <div><b>2<i></i>3</b><span>quartos</span></div>
-        <div><b>45,47 m²</b><span>área construída · 2 quartos</span></div>
+        <div><b id="phQ">2</b><span>quartos</span></div>
+        <div><b id="phArea">45,47 m²</b><span id="phAreaL">área útil · 2 quartos</span></div>
       </div>
     </div>
   </div>
   <div class="qtabs" role="tablist" aria-label="Modelo da casa">
     <button role="tab" aria-selected="true" data-q="2">2 quartos</button>
-    <button role="tab" aria-selected="false" data-q="3">3 quartos <span class="soon">em breve</span></button>
+    <button role="tab" aria-selected="false" data-q="3">3 quartos</button>
   </div>
   <div class="ph-body" id="phBody">
     <div class="phone-col">
@@ -982,6 +984,7 @@ footer button{color:var(--lime);font-weight:600;text-decoration:underline;paddin
     </div>
   </div>
 </section>
+
 
 <div class="vw" id="vw" role="dialog" aria-modal="true" aria-labelledby="vwt">
   <div class="vw-top">
@@ -1302,7 +1305,7 @@ function mountForms(root){root.querySelectorAll('[data-form-host]').forEach(h=>{
     const btn=f.querySelector('[type=submit]');btn.disabled=true;btn.textContent='Enviando…';
     const payload={nome,whatsapp:wa,email:em||null,interesse:f.interesse.value,origem:h.dataset.origem||'',consentimento:true,consentimento_em:new Date().toISOString(),pagina:location.origin+location.pathname};
     try{
-      const waBtn=h.querySelector('.lf-wa');if(waBtn&&LEAD_CONFIG.whatsapp){waBtn.href='https://wa.me/'+LEAD_CONFIG.whatsapp+'?text='+encodeURIComponent('Olá! Sou '+nome+' e tenho interesse no Novo São Cristóvão ('+payload.interesse+'). Pode me enviar as condições de pré-lançamento?');}
+      const waBtn=h.querySelector('.lf-wa');if(waBtn&&LEAD_CONFIG.whatsapp){waBtn.href='https://wa.me/'+LEAD_CONFIG.whatsapp+'?text='+encodeURIComponent('Olá! Sou '+nome+' e tenho interesse no Novo São Cristóvão ('+payload.interesse+'). '+(payload.interesse.indexOf('Orçamento')===0?'Pode me enviar um orçamento?':'Pode me enviar as condições de pré-lançamento?'));}
       const live=LEAD_CONFIG.endpoint&&location.protocol==='https:'&&!/claude|localhost|127\.0\.0\.1/.test(location.hostname);
       if(live){
         const send=fetch(LEAD_CONFIG.endpoint,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'Novo contato · Novo São Cristóvão · '+payload.interesse,_template:'table',_captcha:'false',Nome:payload.nome,WhatsApp:payload.whatsapp,'E-mail':payload.email||'não informado',Interesse:payload.interesse,Origem:payload.origem,'Consentimento LGPD':'sim, em '+payload.consentimento_em}),credentials:'omit'})
@@ -1351,9 +1354,13 @@ boxes.forEach(b=>aio.observe(b));
 }
 
 /* ===== planta: abas 2/3 quartos e planta ampliada ===== */
-{const body=$('phBody'),tabs=[...document.querySelectorAll('.qtabs [role=tab]')],v=$('vid');
- tabs.forEach(t=>t.addEventListener('click',()=>{tabs.forEach(x=>x.setAttribute('aria-selected',x===t));const q3=t.dataset.q==='3';body.classList.toggle('q3',q3);if(q3)v.pause();else v.play().catch(()=>{})}));
- $('planMini').addEventListener('click',()=>{openModal(`<div class="md-body" style="padding-bottom:6px"><h3 class="plain">Planta humanizada · 2 quartos</h3></div><div class="lbwrap" id="lbw"><img src="media/v2/planta-2q.jpg" alt="Planta humanizada da casa de 2 quartos"></div><div class="cap"><span>Toque na planta para aproximar ou afastar.</span><span>45,47 m² de área construída · imagem ilustrativa</span></div>`,'lb');
+{const tabs=[...document.querySelectorAll('.qtabs [role=tab]')];
+ const PL={'2':{img:'media/v2/planta-2q.jpg',ar:'2000/1126',t:'Planta humanizada · 2 quartos',c:'45,47 m² de área útil · imagem ilustrativa'},'3':{img:'media/planta3/planta-3q.jpg',ar:'2300/643',t:'Planta humanizada · 3 quartos',c:'56,73 m² de área útil · imagem ilustrativa'}};
+ let q='2';
+ const pm=$('planMini'),pmi=pm.querySelector('img'),pmt=pm.querySelector('div');
+ const setPlan=()=>{const P=PL[q];pmi.src=P.img;pmi.style.aspectRatio=P.ar;pmi.alt=P.t;pmt.firstChild.textContent=P.t;pm.setAttribute('aria-label','Ampliar a '+P.t.toLowerCase())};
+ tabs.forEach(t=>t.addEventListener('click',()=>{tabs.forEach(x=>x.setAttribute('aria-selected',x===t));q=t.dataset.q;setPlan();if(window.phSetModel)window.phSetModel(q)}));
+ pm.addEventListener('click',()=>{const P=PL[q];openModal(`<div class="md-body" style="padding-bottom:6px"><h3 class="plain">${P.t}</h3></div><div class="lbwrap" id="lbw"><img src="${P.img}" alt="${P.t}"></div><div class="cap"><span>Toque na planta para aproximar ou afastar.</span><span>${P.c}</span></div>`,'lb');
   const w=$('lbw');w.addEventListener('click',e=>{const r=w.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;w.classList.toggle('z');if(w.classList.contains('z')){requestAnimationFrame(()=>{w.scrollLeft=fx*w.scrollWidth-w.clientWidth/2;w.scrollTop=fy*w.scrollHeight-w.clientHeight/2})}})});
 }
 })();
@@ -1362,7 +1369,7 @@ boxes.forEach(b=>aio.observe(b));
 <script>
 /* ===== passeio pela planta (mesmo comportamento da versão aprovada) ===== */
 {
-const R=[
+const R2=[
  {k:'garagem',n:'Garagem',a:'26,5 m²',d:['Vaga para carro','Faixas de concreto','Jardineira','Caminho de placas','Portão de pedestre'],s:2.71,t:5.21},
  {k:'sala',n:'Sala de estar e jantar',a:'13,64 m²',d:['Sofá com tapete','Mesa de centro','Rack de TV','Mesa para 4 pessoas'],s:5.81,t:8.81},
  {k:'cozinha',n:'Cozinha e área de serviço',a:'6,26 m² + 2,03 m²',d:['Bancada com 2 banquetas','Cooktop','Pia','Geladeira','Tanque','Máquina de lavar'],s:10.81,t:13.81},
@@ -1370,10 +1377,22 @@ const R=[
  {k:'quarto1',n:'Quarto 1',a:'7,37 m²',d:['Cama de solteiro','Criado-mudo','Guarda-roupa','Escrivaninha com cadeira'],s:20.81,t:23.81},
  {k:'quarto2',n:'Quarto 2',a:'9,39 m²',d:['Cama de casal','2 criados-mudos','Guarda-roupa','TV'],s:25.81,t:28.81}
 ];
-const END=30.81,$=id=>document.getElementById(id);
+const R3=[
+ {k:'garagem',n:'Garagem',a:'26,5 m²',d:['Vaga para carro','Faixas de concreto','Jardineira','Caminho de placas','Portão de pedestre'],s:5.33,t:7.83},
+ {k:'sala',n:'Sala de estar e jantar',a:'13,64 m²',d:['Sofá com tapete','Mesa de centro','Rack de TV','Mesa para 4 pessoas'],s:8.42,t:11.0},
+ {k:'cozinha',n:'Cozinha e área de serviço',a:'6,26 m² + 2,03 m²',d:['Bancada com 2 banquetas','Cooktop','Pia','Geladeira','Tanque','Máquina de lavar'],s:12.79,t:15.38},
+ {k:'quarto1',n:'Quarto 1',a:'7,37 m²',d:['Cama de solteiro','Criado-mudo','Guarda-roupa','Escrivaninha com cadeira'],s:17.17,t:19.75},
+ {k:'banheiro',n:'Banheiro e circulação',a:'3,10 m² + 7,57 m²',d:['Box','Vaso sanitário','Lavatório','Corredor para os quartos'],s:21.54,t:24.12},
+ {k:'quarto2',n:'Quarto 2',a:'7,37 m²',d:['Cama de solteiro','Criado-mudo','Guarda-roupa','Escrivaninha com cadeira'],s:25.92,t:28.5},
+ {k:'casal',n:'Quarto de casal',a:'9,39 m²',d:['Cama de casal','2 criados-mudos','Guarda-roupa','TV'],s:30.29,t:32.88}
+];
+const MODELS={'2':{R:R2,END:30.81,src:'media/planta/planta-passeio.mp4',poster:'media/planta/poster.jpg',amb:'media/planta/amb-',area:'45,47 m²',areaL:'área útil · 2 quartos'},
+              '3':{R:R3,END:34.67,src:'media/planta3/planta-passeio-3q.mp4',poster:'media/planta3/poster-3q.jpg',amb:'media/planta3/amb3-',area:'56,73 m²',areaL:'área útil · 3 quartos'}};
+let MD=MODELS['2'],R=MD.R,END=MD.END;
+const $=id=>document.getElementById(id);
 const v=$('vid'),list=$('rooms');
-list.innerHTML=R.map((r,i)=>`<li class="room" data-i="${i}"><div class="th" style="background-image:url(media/planta/amb-${r.k}.jpg)"></div><div><h3>${r.n}</h3><div class="a">${r.a}</div><button class="go" data-x="${i}" aria-label="Explorar ${r.n}"><svg viewBox="0 0 24 24"><path d="M12 5c-5 0-9 4.5-10 7 1 2.5 5 7 10 7s9-4.5 10-7c-1-2.5-5-7-10-7zm0 11a4 4 0 110-8 4 4 0 010 8z"/></svg>Explorar</button><ul>${r.d.map(x=>`<li>${x}</li>`).join('')}</ul></div><span class="pg"></span></li>`).join('');
-const cards=[...list.children];let cur=-1;
+const render=()=>{list.innerHTML=R.map((r,i)=>`<li class="room" data-i="${i}"><div class="th" style="background-image:url(${MD.amb}${r.k}.jpg)"></div><div><h3>${r.n}</h3><div class="a">${r.a}</div><button class="go" data-x="${i}" aria-label="Explorar ${r.n}"><svg viewBox="0 0 24 24"><path d="M12 5c-5 0-9 4.5-10 7 1 2.5 5 7 10 7s9-4.5 10-7c-1-2.5-5-7-10-7zm0 11a4 4 0 110-8 4 4 0 010 8z"/></svg>Explorar</button><ul>${r.d.map(x=>`<li>${x}</li>`).join('')}</ul></div><span class="pg"></span></li>`).join('');cards=[...list.children];cur=-1};
+let cards=[],cur=-1;render();
 function tick(){const t=v.currentTime;let i=-1;R.forEach((r,j)=>{const e=(R[j+1]?R[j+1].s:END);if(t>=r.s&&t<e)i=j});
   if(i!==cur){cards.forEach((c,j)=>c.classList.toggle('on',j===i));cur=i;
     if(i>=0&&matchMedia('(max-width:820px)').matches){const c=cards[i];list.scrollTo({left:c.offsetLeft-(list.clientWidth-c.clientWidth)/2,behavior:'smooth'})}
@@ -1384,12 +1403,13 @@ v.addEventListener('timeupdate',tick);(function raf(){if(!v.paused)tick();reques
 const setPP=()=>{$('ppi').innerHTML=v.paused?'<path d="M7 5l12 7-12 7z"/>':'<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>';$('pp').setAttribute('aria-label',v.paused?'Reproduzir':'Pausar')};
 v.addEventListener('play',setPP);v.addEventListener('pause',setPP);
 let userPaused=false;$('pp').onclick=()=>{if(v.paused){v.play().catch(()=>{});userPaused=false}else{v.pause();userPaused=true}};
-new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!userPaused&&!$('phBody').classList.contains('q3'))v.play().catch(()=>{});else if(!e.isIntersecting)v.pause()}),{threshold:.35}).observe(v);
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!userPaused)v.play().catch(()=>{});else if(!e.isIntersecting)v.pause()}),{threshold:.35}).observe(v);
 list.addEventListener('click',e=>{const x=e.target.closest('.go');const li=e.target.closest('.room');if(!li)return;const i=+li.dataset.i;v.currentTime=R[i].t;v.play().catch(()=>{});userPaused=false;tick();if(x)openV(i)});
+window.phSetModel=q=>{MD=MODELS[q];R=MD.R;END=MD.END;v.src=MD.src;v.poster=MD.poster;render();$('phArea').textContent=MD.area;$('phQ').textContent=q;$('phAreaL').textContent=MD.areaL;$('bar').style.width='0%';$('nowk').textContent='DA PLANTA AO 3D';$('nowt').textContent='A casa';userPaused=false;v.play().catch(()=>{})};
 const vw=$('vw'),stage=$('stage'),pic=$('pic'),tilt=$('tilt');
 let vi=0,z=1,px=0,py=0,last=null,wasPlaying=false;
 const apply=()=>{const m=(z-1)*50;px=Math.max(-m,Math.min(m,px));py=Math.max(-m,Math.min(m,py));pic.style.transform=`translate(${px}%,${py}%) scale(${z})`};
-function show(i){vi=(i+R.length)%R.length;const r=R[vi];pic.style.backgroundImage=`url(media/planta/amb-${r.k}.jpg)`;$('vwt').textContent=r.n;$('vwa').textContent=r.a;z=1.15;px=py=0;apply()}
+function show(i){vi=(i+R.length)%R.length;const r=R[vi];pic.style.backgroundImage=`url(${MD.amb}${r.k}.jpg)`;$('vwt').textContent=r.n;$('vwa').textContent=r.a;z=1.15;px=py=0;apply()}
 function openV(i){wasPlaying=!v.paused;v.pause();show(i);vw.classList.add('open');document.body.style.overflow='hidden';$('vwx').focus()}
 function closeV(){vw.classList.remove('open');document.body.style.overflow='';if(wasPlaying)v.play().catch(()=>{})}
 $('vwx').onclick=closeV;$('prv').onclick=()=>show(vi-1);$('nxt').onclick=()=>show(vi+1);
